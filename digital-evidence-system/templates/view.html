@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMS · View Evidence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view.css') }}">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+  
+/>
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/Background.jpg') }}">
+</head>
+
+<body>
+
+<div class="main">
+            <div class="navbar">
+            <div class="navleft">
+                <div class="text">
+                    <h1>DEMS</h1>
+                    <div class="paragraph">
+                        <p>Digital Evidence <br>Management System</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navright">
+                <a href="/dashboard" class="nav-link {%if active == 'dashboard'%} active{%endif%}">Dashboard</a>
+                <a href="/add" class="nav-link {%if active == 'add'%} active{%endif%}">Add Evidence </a>
+                <a href="/view" class="nav-link {%if active == 'view'%} active{%endif%}">View Evidence </a>
+                <a href="/verify" class="nav-link {%if active == 'verify'%} active{%endif%}">Verify Evidence </a>
+                <a href="/reports" class="nav-link {%if active == 'reports'%} active{%endif%}">Reports </a>
+            </div>
+            <div class="nav-user">
+                <i class="ri-user-line"></i> <p>{{session['user']}}</p>
+                <span>|</span>
+                <p>{{session['user'] | upper}}</p>
+            </div>
+
+            <div class="logout">
+                <a href="/logout"><i class="ri-logout-box-r-line"></i></a>
+            </div>
+            
+        </div>
+        <div class="texts">
+            <h1><span>View</span> · Evidence </h1>
+            <p>All registered evidence files and their integrity status.</p>
+        </div>
+        <div class="table-section">
+    <!-- search + count -->
+    <div class="table-top">
+        <div class="search-box">
+            <i class="ri-search-line"></i>
+            <input type="text" id="searchInput" placeholder="Search by Case ID, name...">
+        </div>
+        <div class="record-count">
+            <i class="ri-database-line"></i>
+            <p id="recordCount">{{ evidence|length }} records</p>
+        </div>
+    </div>
+    </div>
+    <div  class="table-wrapper">
+         <table >
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Case ID</th>
+                    <th>Evidence Name</th>
+                    <th>Description</th>
+                    <th>SHA-256 Hash</th>
+                    <th>Timestamp</th>
+                    <th>Status</th>
+                    {% if session["role"] == "admin"%}
+                    <th>Action</th>
+                    {%endif%}
+                </tr>
+            </thead>
+   <!-- <tbody>
+    <tr>
+        <td>1</td>
+        <td><span class="case-tag">CASE 101</span></td>
+        <td>CCTV Footage</td>
+        <td>Parking area footage</td>
+        <td>4ec8ade6da71457af1ccbf...</td>
+        <td>3/5/2026, 11:33:28 AM</td>
+        <td><span class="badge pending">Pending</span></td>
+        <td> 
+            {% if session['role'] == 'admin' %}
+            <a href="#"><i class="ri-delete-bin-line"></i></a>
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td><span class="case-tag">CASE 102</span></td>
+        <td>Suspect Hard Drive</td>
+        <td>Seized from location</td>
+        <td>a2c7a4d30bd2d1eb45aff9...</td>
+        <td>3/7/2026, 2:15:00 PM</td>
+        <td><span class="badge verified">Verified</span></td>
+        <td>
+            {% if session['role'] == 'admin' %}
+            <a href="#"><i class="ri-delete-bin-line"></i></a>
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td><span class="case-tag">CASE 103</span></td>
+        <td>Email Screenshot</td>
+        <td>Phishing evidence</td>
+        <td>f3a9b2c1d4e5f6a7b8c9d0...</td>
+        <td>3/9/2026, 9:00:00 AM</td>
+        <td><span class="badge tampered">Tampered</span></td>
+        <td>
+            {% if session['role'] == 'admin' %}
+            <a href="#"><i class="ri-delete-bin-line"></i></a>
+            {% endif %}
+        </td>
+    </tr>
+</tbody> -->
+<tbody>
+    {% for ev in evidence %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td><span class="case-tag">{{ ev.case_id }}</span></td>
+        <td>{{ ev.name }}</td>
+        <td>{{ ev.description }}</td>
+        <td>{{ ev.hash[:24] }}...</td>
+        <td>{{ ev.timestamp }}</td>
+        <td><span class="badge {{ ev.status }}">{{ ev.status }}</span></td>
+        <td>
+            {% if session['role'] == 'admin' %}
+            <a href="/delete/{{ ev.id }}">
+                <i class="ri-delete-bin-line"></i>
+            </a>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="8" class="empty"><p>No evidence records found</p></td>
+    </tr>
+    {% endfor %}
+</tbody>
+        </table>
+    </div>
+<div class="footer">
+            <h4> DEMS — Digital Evidence Management System</h4>
+            <div class="separator-icons">
+                <i class="ri-shining-2-fill"></i>
+                <i class="ri-shining-2-fill"></i>
+                <i class="ri-shining-2-fill"></i>
+            </div>
+            
+            <h4> Developed by Nithish P · BCA Final Year </h4>
+        </div>
+
+    <script src="{{ url_for('static', filename='js/view.js') }}"></script>
+    </body>
+    </html>

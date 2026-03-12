@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMS · Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+  
+/>
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/Background.jpg') }}">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div class="navleft">
+                <div class="text">
+                    <h1>DEMS</h1>
+                    <div class="paragraph">
+                        <p>Digital Evidence <br>Management System</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navright">
+                <a href="/dashboard" class="nav-link {%if active == 'dashboard'%} active{%endif%}">Dashboard</a>
+                <a href="/add" class="nav-link {%if active == 'add'%} active{%endif%}">Add Evidence </a>
+                <a href="/view" class="nav-link {%if active == 'view'%} active{%endif%}">View Evidence </a>
+                <a href="/verify" class="nav-link {%if active == 'verify'%} active{%endif%}">Verify Evidence </a>
+                <a href="/reports" class="nav-link {%if active == 'reports'%} active{%endif%}">Reports </a>
+            </div>
+            <div class="nav-user">
+                <i class="ri-user-line"></i> <p>{{session['user']}}</p>
+                <span>|</span>
+                <p>{{session['user'] | upper}}</p>
+            </div>
+
+            <div class="logout">
+                <a href="/logout"><i class="ri-logout-box-r-line"></i></a>
+            </div>
+            
+        </div>
+        <div class="texts">
+            <h1>Reports<span> Overview</span> </h1>
+            <p>Monitor and manage all digital evidence from a single dashboard</p>
+        </div>
+        <div class="stats">
+            <div class="box">
+                <div class="tagline">
+                    <i class="ri-database-fill"></i>
+                <p>Total Evidence</p>
+                </div>
+                <div class="num">
+                    <h1>{{total}}</h1>
+                </div>
+            </div>
+            <div class="box">
+                <div class="tagline">
+                    <i class="ri-briefcase-4-fill"></i>
+                <p>Total Cases</p>
+                </div>
+                <div class="num">
+                    <h1>{{total_cases}}</h1>
+                </div>
+            </div>
+            <div class="box">
+                <div class="tagline">
+                    <i  id="verified" class="ri-folder-check-line"></i>
+                <p class="verified">Verified</p>
+                </div>
+                <div class="num">
+                    <h1>{{verified}}</h1>
+                </div>
+            </div>
+            <div class="box">
+                <div class="tagline">
+                    <i id="tampered" class="ri-file-warning-line"></i>
+                <p class="tampered">Tampered</p>
+                </div>
+                <div class="num">
+                    <h1>{{tampered}}</h1>
+                </div>
+            </div>
+            <div class="box">
+                <div class="tagline">
+                    <i id="pending" class="ri-time-line"></i>
+                <p class="pending">Pending</p>
+                </div>
+                <div class="num">
+                    <h1>{{pending}}</h1>
+                </div>
+            </div>
+            
+        </div>
+        <div class="sec2">
+            <!-- Integrity Breakdown -->
+<div class="report-box">
+    <div class="report-header">
+        <i class="ri-pie-chart-line"></i>
+        <h3>Integrity Breakdown</h3>
+    </div>
+    <div class="progress-bar">
+        <div class="progress verified-bar" style="width: {{ verified_percent }}%"></div>
+        <div class="progress tampered-bar" style="width: {{ tampered_percent }}%"></div>
+        <div class="progress pending-bar" style="width: {{pending_percent}}%"></div>
+    </div>
+    <div class="legend">
+        <span class="dot verified"></span><p>Verified ({{ verified }})</p>
+        <span class="dot tampered"></span><p>Tampered ({{ tampered }})</p>
+        <span class="dot pending"></span><p>Pending ({{ pending }})</p>
+    </div>
+</div>
+
+<!-- Cases Breakdown -->
+<div class="report-box">
+    <div class="report-header">
+        <i class="ri-folder-line"></i>
+        <h3>Cases Breakdown</h3>
+    </div>
+    <div class="cases-list">
+        {% for case in cases %}
+        <div class="case-item">
+            <div>
+                <p class="case-id">{{ case.case_id }}</p>
+                <span>{{ case.count }} evidence file{{ 's' if case.count > 1 }}</span>
+            </div>
+            <span class="badge {{ case.status }}">{{ case.status }}</span>
+        </div>
+        {% else %}
+        <p class="empty">No cases found</p>
+        {% endfor %}
+    </div>
+</div>
+        </div>
+        <div class="footer">
+            <h4> DEMS — Digital Evidence Management System</h4>
+            <div class="separator-icons">
+                <i class="ri-shining-2-fill"></i>
+                <i class="ri-shining-2-fill"></i>
+                <i class="ri-shining-2-fill"></i>
+            </div>
+            
+            <h4> Developed by Nithish P · BCA Final Year </h4>
+        </div>
+    </div>
+    
+</body>
+</html>

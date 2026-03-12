@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMS · Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+  
+/>
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/Background.jpg') }}">
+</head>
+<body>
+    <div class="main">
+        <div class="lockimg"><img src="{{ url_for('static', filename='images/Lock.png') }}" ></div>
+        <div class="header">
+            <a href="/" class="back-btn">
+        <i class="ri-arrow-left-line"></i> Back
+    </a>
+            <div class="nav-container">
+                <div class="logo">
+                <i class="ri-shield-flash-line"></i>
+            </div>
+                <div class="header-text">
+                    <h1>DEMS</h1>
+                    <div class="paragraph">
+                        <p>Digital Evidence <br>Management System</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="container">
+            <div class="sign">
+                <h1>Sign in to continue!</h1>
+                    {% if error %}
+         <p style="color: rgb(255, 0, 0); text-align: center; margin-bottom: 10px; text-shadow: 0px 0px 20px rgba(255, 0, 0, 0.37);"><i class="ri-close-fill"></i> {{ error }}</p>
+            {% endif %}
+            </div>
+            <div class="details container">
+                <div class="forms">
+            <form action="/login" method="POST">
+                <h4><i class="ri-user-line"></i> username</h4>
+                <input type="text" name="username" placeholder="username" required>
+                <h4><i class="ri-lock-line"></i> password</h4>
+                <input type="password" name="password" placeholder="password" required>
+                <div class="btn">
+                    <button action="/login" >Login</button>
+                </div>
+               
+        </form>
+                </div>
+            </div>
+            <div class="demo-cred">
+                <div class="demo-text">
+                    <h4>Demo <br> Credentials</h4>
+                </div>
+                <div class="creds">
+                    <p>admin / admin123 — Full access</p>
+                    <p>user / user123 — Standard access</p>
+                </div>
+                
+            </div>
+        </div>
+                
+    </div>
+</body>
+</html>

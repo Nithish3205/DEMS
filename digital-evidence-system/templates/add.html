@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMS · Add Evidence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add.css') }}">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+  
+/>
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/Background.jpg') }}">
+</head>
+
+<body>
+<div class="main">
+    <div class="navbar">
+            <div class="navleft">
+                <div class="text">
+                    <h1>DEMS</h1>
+                    <div class="paragraph">
+                        <p>Digital Evidence <br>Management System</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navright">
+                <a href="/dashboard" class="nav-link {%if active == 'dashboard'%} active{%endif%}">Dashboard</a>
+                <a href="/add" class="nav-link {%if active == 'add'%} active{%endif%}">Add Evidence </a>
+                <a href="/view" class="nav-link {%if active == 'view'%} active{%endif%}">View Evidence </a>
+                <a href="/verify" class="nav-link {%if active == 'verify'%} active{%endif%}">Verify Evidence </a>
+                <a href="/reports" class="nav-link {%if active == 'reports'%} active{%endif%}">Reports </a>
+            </div>
+            <div class="nav-user">
+                <i class="ri-user-line"></i> <p>{{session['user']}}</p>
+                <span>|</span>
+                <p>{{session['user'] | upper}}</p>
+            </div>
+
+            <div class="logout">
+                <a href="/logout"><i class="ri-logout-box-r-line"></i></a>
+            </div>
+            
+        </div>
+    <div class="texts">
+            <h1><span>Add</span> · Evidence </h1>
+            <p>Register new digital evidence with case details and generate its SHA-256 hash.</p>
+        </div>
+        <div class="main-container">
+            <div class="container">
+                <form action="/add" method="POST" enctype="multipart/form-data">
+                    <div class="input-group">
+                        <label>Case Id <span>*</span></label>
+                        <input type="text" name="caseid" placeholder="e.g CASE 2026-001" required>
+                    </div>
+                     <div class="input-group">
+                        <label>Evidence Name <span>*</span></label>
+                        <input type="text" name="name" placeholder="e.g Suspect Hard drive Image" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea name="description" placeholder="Brief description of the Evidence...."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>File Upload <span>*</span></label>
+                        </div>
+                    <div class="upload-box">
+                        <input type="file" name="file" id="fileInput" required>
+                        <label for="fileInput">
+                            <i class="ri-upload-2-line"></i>
+                            <p>Drop File here or click to browse.</p>
+                            <span>Any file type is accepted</span>
+                        </label>
+                    </div>
+                    <!-- //submit// -->
+                    <div class="btn-container">
+                        <button type="submit"><i class="ri-hashtag"></i>Submit and generate Hash</button>
+                    </div>
+           {%if hash%}         
+           <div class="success-box">
+              <div class="success-header">
+                <i class="ri-checkbox-circle-line"></i>
+                   <h3>Evidence Added — SHA-256 Hash Generated</h3>
+             </div>
+             <div class="hash-display">
+                  <p>{{ hash }}</p>
+                 <button onclick="navigator.clipboard.writeText('{{ hash }}')">
+                      <i class="ri-file-copy-line"></i>
+                </button>
+             </div>
+            <a href="/add">Add Another Evidence→</a>
+            </div>
+            {%endif%}
+
+                    
+                </form>
+            </div>
+            
+        </div>
+    
+        <div class="footer">
+            <h4> DEMS — Digital Evidence Management System</h4>
+            <div class="separator-icons">
+                <i class="ri-shining-2-fill"></i>
+                <i class="ri-shining-2-fill"></i>
+                <i class="ri-shining-2-fill"></i>
+            </div>
+            
+            <h4> Developed by Nithish P · BCA Final Year </h4>
+        </div>
+    </div>
+    
+</div>
+</body>

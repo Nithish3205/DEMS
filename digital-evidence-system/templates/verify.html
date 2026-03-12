@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMS · Verify Evidence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/verify.css') }}">
+    <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+  
+/>
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/Background.jpg') }}">
+</head>
+
+<body>
+
+<div class="main">
+            <div class="navbar">
+            <div class="navleft">
+                <div class="text">
+                    <h1>DEMS</h1>
+                    <div class="paragraph">
+                        <p>Digital Evidence <br>Management System</p>
+                    </div>
+                </div>
+            </div>
+            <div class="navright">
+                <a href="/dashboard" class="nav-link {%if active == 'dashboard'%} active{%endif%}">Dashboard</a>
+                <a href="/add" class="nav-link {%if active == 'add'%} active{%endif%}">Add Evidence </a>
+                <a href="/view" class="nav-link {%if active == 'view'%} active{%endif%}">View Evidence </a>
+                <a href="/verify" class="nav-link {%if active == 'verify'%} active{%endif%}">Verify Evidence </a>
+                <a href="/reports" class="nav-link {%if active == 'reports'%} active{%endif%}">Reports </a>
+            </div>
+            <div class="nav-user">
+                <i class="ri-user-line"></i> <p>{{session['user']}}</p>
+                <span>|</span>
+                <p>{{session['user'] | upper}}</p>
+            </div>
+
+            <div class="logout">
+                <a href="/logout"><i class="ri-logout-box-r-line"></i></a>
+            </div>
+            
+        </div>
+        <div class="texts">
+            <h1><span>Verify</span> · Evidence </h1>
+            <p>Select evidence from records, re-upload the file and verify its integrity.</p>
+        </div>
+        
+        <div class="main-container">
+            <div class="container">
+                <div class="verify-container">
+                    <div class="search-box">
+                        <div class="icon-search">
+                            <i class="ri-search-line"></i>
+                        </div>
+            
+            <input type="text" id="searchInput" placeholder="Search by Case ID, name...">
+        </div>
+        <div class="evidence-list">
+            {% for ev in evidence %}
+            <div class="evidence-item" onclick="selectEvidence('{{ ev.id }}', '{{ ev.hash }}', this)">
+                <i class="ri-file-line"></i>
+                <div>
+                    <p>{{ ev.name }}</p>
+                    <span>Case: {{ ev.case_id }} · {{ ev.filename }}</span>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty">No evidence records found !</p>
+            {% endfor %}
+        </div>
+        <!-- Step 2 - hidden by default -->
+    <div class="step-box" id="step2" style="display: none;" >
+        <h3>Step 2 — Upload File to Verify</h3>
+        <form action="/verify" method="POST" enctype="multipart/form-data">
+            <input type="hidden" id="selectedId" name="evidence_id">
+            <input type="hidden" id="originalHash" name="original_hash">
+            <div class="upload-box">
+                <input type="file" name="file" id="verifyFile" required>
+                <label for="verifyFile">
+                    <i class="ri-upload-2-line"></i>
+                    <p>Drop file or click to browse</p>
+                    <span>Any file type accepted</span>
+                </label>
+            </div>
+            <div class="btn-container">
+                <button type="submit">
+                    <i class="ri-shield-check-line"></i> Verify Integrity
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Verified -->
+{% if result == "verified"%}
+<div class="result-box verified">
+    <div class="result-header">
+        <i class="ri-checkbox-circle-line"></i>
+        <h3>Integrity Verified</h3>
+    </div>
+    <div class="hash-row">
+        <p>ORIGINAL HASH</p>
+        <div class="hash-display">4ec8ade6da71457af1ccbf8e2a3d9f0123456789abcdef</div>
+    </div>
+    <div class="hash-row">
+        <p>NEW HASH (UPLOADED FILE)</p>
+        <div class="hash-display">4ec8ade6da71457af1ccbf8e2a3d9f0123456789abcdef</div>
+    </div>
+    <a href="/verify">Verify Another →</a>
+</div>
+
+<!-- Tampered -->
+{%elif result == "tampered"%}
+<div class="result-box tampered">
+    <div class="result-header">
+        <i class="ri-alert-line"></i>
+        <h3>Tamper Detected!</h3>
+    </div>
+    <div class="hash-row">
+        <p>ORIGINAL HASH</p>
+        <div class="hash-display">4ec8ade6da71457af1ccbf8e2a3d9f0123456789abcdef</div>
+    </div>
+    <div class="hash-row">
+        <p>NEW HASH (UPLOADED FILE)</p>
+        <div class="hash-display">f3a9b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2</div>
+    </div>
+    <a href="/verify">Verify Another →</a>
+</div>
+{%endif%}
+
+    
+    </div> 
+         </div>   
+        
+</div>
+</div>
+          
+
+    <script src="{{ url_for('static', filename='js/verify.js') }}"></script>
+    </body>
+    </html>
